@@ -45,16 +45,20 @@ class ProfileTests(unittest.TestCase):
     def test_readme_references_exist(self):
         md = (ROOT / "README.md").read_text()
         paths = re.findall(r'(?:src|srcset)="(assets/[^"]+)"', md)
-        self.assertEqual(len(paths), 6)
+        self.assertEqual(len(paths), 12)
+        self.assertEqual(len(set(paths)), len(paths))
         for path in paths:
             p = ROOT / path
             self.assertTrue(p.is_file(), path)
             ET.parse(p)
 
-    def test_navigation(self):
+    def test_featured_project_links(self):
         md = (ROOT / "README.md").read_text()
-        for anchor in re.findall(r'href="#([^"]+)"', md):
-            self.assertIn(f"## {anchor.capitalize()}\n", md)
+        for name, slug in [("claude-ai-workflow", "workflow"), ("nvim", "nvim"), ("dotfiles", "dotfiles")]:
+            pattern = r'<a href="https://github.com/dqdq2608/' + re.escape(name) + r'">\s*<picture>.*?assets/project-' + slug + r'-dark\.svg'
+            self.assertRegex(md, re.compile(pattern, re.DOTALL))
+        self.assertIn("<details>", md)
+        self.assertIn("assets/contribution-dark.svg", md)
 
 
 if __name__ == "__main__":
