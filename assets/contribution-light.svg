@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="128" viewBox="0 0 860 128" role="img" aria-labelledby="title">
+  <title id="title">Contribution animation pending first workflow run</title>
+  <rect x="1" y="1" width="858" height="126" rx="13" fill="#eff1f5" stroke="#bcc0cc"/>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">
+    <circle cx="29" cy="33" r="5" fill="#8839b3"/>
+    <text x="45" y="38" fill="#4c4f69" font-size="15" font-weight="bold">$ git contributions --animate</text>
+    <text x="26" y="75" fill="#5c5f77" font-size="14">Waiting for the first GitHub Actions run.</text>
+    <text x="26" y="99" fill="#1e66b5" font-size="12">No contribution data has been generated yet.</text>
+  </g>
+</svg>

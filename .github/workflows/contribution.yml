@@ -1,0 +1,42 @@
+name: Generate contribution animation
+
+on:
+  schedule:
+    - cron: '43 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: false
+
+jobs:
+  animate:
+    if: github.repository == 'dqdq2608/dqdq2608' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Generate themed contribution snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: dqdq2608
+          outputs: |
+            assets/contribution-dark.svg?palette=github-dark&color_snake=%23cba6f7&color_dots=%23313244,%2340594a,%23658c6e,%238fbd89,%23a6e3a1
+            assets/contribution-light.svg?palette=github-light&color_snake=%238839b3&color_dots=%23dce0e8,%23c4e5ca,%238ecb97,%2357aa68,%23287b45
+      - name: Validate
+        run: python3 -m unittest discover -s tests -v
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contribution-dark.svg assets/contribution-light.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(profile): refresh contribution animation"
+          git pull --rebase origin main
+          git push origin HEAD:main
